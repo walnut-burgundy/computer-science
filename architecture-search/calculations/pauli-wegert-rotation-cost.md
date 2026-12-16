@@ -84,7 +84,7 @@ This potentially saves more than rotation restructuring, but normalization, phas
 
 For codomain rotation f(z) ↦ exp(iθ)f(z), the hue-driving phase becomes arg f(z) + θ modulo 2π. The frame needs only a phase uniform; the shader adds it per fragment. No rotation matrix or DEX table is required. Input-plane rotation z ↦ exp(−iθ)z is a **different operation**; model it separately.
 
-Source: [Wegert shader](https://github.com/isomorphismes/wegert/blob/main/code/wegert.frag.in) and [color conversion](https://github.com/isomorphismes/wegert/blob/main/code/wegert_color.glsl). Re-pin Wegert before using this as an exact-revision benchmark comparison.
+Source: [Wegert shader](https://github.com/isomorphismes/wegert/blob/wegert/code/wegert.frag.in) and [color conversion](https://github.com/isomorphismes/wegert/blob/wegert/code/wegert_color.glsl). Re-pin Wegert before using this as an exact-revision benchmark comparison.
 
 ## Proposed selection trace (not implemented)
 

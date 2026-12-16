@@ -1,6 +1,6 @@
 # Books: number theory, curves, and multiplication experiments
 
-This is a **reading and provenance shelf**, not a mirror of copyrighted PDFs. The purpose is to find mathematically meaningful **families of integer operands** for [integer-multiplication research](../integer-multiplication/openai-2026/README.md) and the [ICK multiplier benchmark](https://github.com/dilapidated-shed/ick/tree/main/benchmarks/bigmul). Do not represent candidate examples as already extracted, verified, or benchmarked.
+This is a **reading and provenance shelf**, not a mirror of copyrighted PDFs. The purpose is to find mathematically meaningful **families of integer operands** for [integer-multiplication research](../integer-multiplication/openai-2026/README.md) and the [ICK multiplier benchmark](https://github.com/isomorphisms/ick/tree/ick/benchmarks/bigmul). Do not represent candidate examples as already extracted, verified, or benchmarked.
 
 The [MC-01 source audit](../integer-multiplication/workloads/reading/README.md)
 assigns stable bibliography and edition identities, records inspected access and
@@ -20,7 +20,7 @@ a generated benchmark corpus.
 
 3. **William Fulton, _Algebraic Curves: An Introduction to Algebraic Geometry_ (author's revised electronic edition, 2008).**
    [Author-hosted text](https://www.math.lsa.umich.edu/~wfulton/CurveBook.pdf).
-   Functions of curves and polynomial geometry suggest coefficient arrays, eliminants, resultants, discriminants, and multiplication in quotient rings. Canonical source record: [Fulton repository](https://github.com/walnut-burgundy/fulton/tree/main/sources/fulton-algebraic-curves).
+   Functions of curves and polynomial geometry suggest coefficient arrays, eliminants, resultants, discriminants, and multiplication in quotient rings. Canonical source record: [Fulton repository](https://github.com/walnut-burgundy/fulton/tree/fulton/sources/fulton-algebraic-curves).
 
 4. **Joseph H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed. (Springer, 2009).**
    [Publisher/DOI](https://doi.org/10.1007/978-0-387-09494-6).
@@ -38,7 +38,7 @@ a generated benchmark corpus.
 
 7. **Masanori Morishita, _Knots and Primes: An Introduction to Arithmetic Topology_, 2nd ed. (Springer, 2024).**
    [Publisher/DOI](https://doi.org/10.1007/978-981-99-9255-3).
-   Prime ideals ↔ knots, linking arithmetic, Alexander/Iwasawa parallels. The established [Seifert books shelf](https://github.com/isomorphismes/seifert/tree/main/books) remains canonical for knot/topology reading, with [source papers](https://github.com/isomorphismes/seifert/tree/main/papers).
+   Prime ideals ↔ knots, linking arithmetic, Alexander/Iwasawa parallels. The established [Seifert books shelf](https://github.com/isomorphismes/seifert/tree/seifert/books) remains canonical for knot/topology reading, with [source papers](https://github.com/isomorphismes/seifert/tree/seifert/papers).
    These analogies suggest distinct algebraic data sources; they **do not** automatically give large machine integers.
 
 ## From books to benchmark cases — future study
@@ -51,4 +51,4 @@ a generated benchmark corpus.
 
 The first benchmark corpus should include **synthetic controls** (random, sparse, dense carry, squares, operand-size asymmetry, and word-boundary ±1). Later, add small *derived, documented* families, with source pages, parameter sets, generator code, and independently checked expected products. Avoid unexplained one-off large constants.
 
-**Cross-references:** [ICK](https://github.com/dilapidated-shed/ick) · [Fulton](https://github.com/walnut-burgundy/fulton) · [Seifert](https://github.com/isomorphismes/seifert/tree/main/books) · [paper intake](../integer-multiplication/openai-2026/README.md).
+**Cross-references:** [ICK](https://github.com/dilapidated-shed/ick) · [Fulton](https://github.com/walnut-burgundy/fulton) · [Seifert](https://github.com/isomorphismes/seifert/tree/seifert/books) · [paper intake](../integer-multiplication/openai-2026/README.md).

@@ -1,6 +1,6 @@
 # ARMv7 `Lower` as a small analogue of architectural compilation
 
-The [`idris-arm-backend` ARMv7 `Lower` pass](https://github.com/isomorphisms/idris-arm-backend/blob/main/src/Backend/ARMv7/Lower.idr) is worth keeping as implementation evidence for ComputerScience. It is much narrower than the proposed architectural planner, but its shape is surprisingly close to one part of the intended process.
+The [`idris-arm-backend` ARMv7 `Lower` pass](https://github.com/fuego-ironworks/idris-arm-backend/blob/idris-arm-backend/src/Backend/ARMv7/Lower.idr) is worth keeping as implementation evidence for ComputerScience. It is much narrower than the proposed architectural planner, but its shape is surprisingly close to one part of the intended process.
 
 Instead of deciding a representation as soon as each ANF expression is encountered, `Lower` first builds an intentionally unresolved description:
 
