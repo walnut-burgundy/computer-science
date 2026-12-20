@@ -1,0 +1,106 @@
+"""Replay Geiger probe 10b and exercise ties, missed changes and invalid paths."""
+from builtins import ValueError
+from hashlib import sha256
+from pathlib import Path
+from signed_gaps import change_brackets, returns_to_start, sign_changes, validate_path
+
+
+def require(condition ∈ bool, diagnostic ∈ str) → None:
+    if not condition:
+        raise ValueError(diagnostic)
+
+
+def check(values ∈ list[float], tolerance ∈ float, expected ∈ list[tuple[int, int]], returned ∈ bool) → None:
+    brackets ∈ list[tuple[int, int]] ← change_brackets(values, tolerance)
+    count ∈ int ← sign_changes(values, tolerance)
+    actual ∈ bool ← returns_to_start(values, tolerance)
+    require(brackets == expected, "unexpected change brackets for " + str(values))
+    require(count == len(expected), "unexpected change count for " + str(values))
+    require(actual == returned, "unexpected return flag for " + str(values))
+
+
+def reject(checkpoints ∈ list[float], values ∈ list[float], tolerance ∈ float, reason ∈ str) → None:
+    try:
+        validate_path(checkpoints, values)
+        change_brackets(values, tolerance)
+    except ValueError as error:
+        require(str(error) == reason, "unexpected rejection " + str(error))
+        return
+    raise ValueError("missing rejection for " + reason)
+
+
+def replay_bisection(grid ∈ list[float], expected ∈ list[tuple[int, int]], reads ∈ int) → None:
+    """On these tie-free fixtures, refine only brackets visible after the midpoint."""
+    indices ← [0, len(grid) // 2, len(grid) - 1]
+    sampled ← [grid[indices[0]], grid[indices[1]], grid[indices[2]]]
+    while True:
+        visible ∈ list[tuple[int, int]] ← change_brackets(sampled, 0.0)
+        refined ∈ list[tuple[int, int]] ← []
+        for bracket in visible:
+            left ← indices[bracket[0]]
+            right ← indices[bracket[1]]
+            if right - left > 1:
+                middle ← (left + right) // 2
+                require(bracket[1] == bracket[0] + 1, "unexpected tie in bisection fixture")
+                indices.insert(bracket[1], middle)
+                sampled.insert(bracket[1], grid[middle])
+                break
+            refined.append((left, right))
+        if len(refined) == len(visible):
+            require(refined == expected and len(sampled) == reads, "unexpected bisection result")
+            print("Bisection replay", len(sampled), "of", len(grid), "samples", refined)
+            return
+
+
+def check_geiger() → None:
+    grid ∈ object ← Path(__file__).with_name("geiger-10b.tsv")
+    raw ∈ bytes ← grid.read_bytes()
+    digest ∈ str ← sha256(raw).hexdigest()
+    require(digest == "41cdceb02e586f929534d8316314c798ae9fa717d340a8d417533696b7db1a1e", "Geiger fixture changed")
+    lines ∈ list[str] ← raw.decode("utf-8").splitlines()
+    require(len(lines) == 34 and lines[0] == "fraction\tgap", "incomplete Geiger sweep")
+    checkpoints ∈ list[float] ← []
+    gaps ∈ list[float] ← []
+    for row in lines[1:]:
+        pair ∈ list[str] ← row.split("\t")
+        checkpoints.append(float(pair[0]))
+        gaps.append(float(pair[1]))
+    validate_path(checkpoints, gaps)
+    for index in range(33):
+        require(checkpoints[index] == index / 32.0, "missing grid point")
+    check([gaps[0], gaps[32]], 0.0, [], False)
+    check([gaps[0], gaps[16], gaps[32]], 0.0, [(0, 1), (1, 2)], True)
+    replay_bisection(gaps, [(5, 6), (27, 28)], 11)
+    check(gaps, 0.0, [(5, 6), (27, 28)], True)
+    check(gaps, 0.05, [(5, 7), (26, 29)], True)
+    check(gaps, 0.2, [(5, 7)], False)
+    print("Geiger 10b: endpoints only, 0 changes. With midpoint, 2 changes.")
+    brackets ∈ list[tuple[int, int]] ← change_brackets(gaps, 0.0)
+    for bracket in brackets:
+        print("33-point grid bracket", checkpoints[bracket[0]], checkpoints[bracket[1]])
+
+
+check_geiger()
+narrow ← [1.0, -1.0, 1.0, 1.0, 1.0]
+replay_bisection(narrow, [], 3)
+check(narrow, 0.0, [(0, 1), (1, 2)], True)
+check([1.0], 0.0, [], False)
+check([0.0, -0.0], 0.0, [], False)
+check([-1.0, 0.0, -1.0], 0.0, [], False)
+check([1.0, -0.01, 0.01, 1.0], 0.01, [], False)
+check([1.0, -0.01, 0.01, 1.0], 0.0, [(0, 1), (1, 2)], True)
+check([-1.0, -2.0, 0.0, 0.0, 1.0, -1.0], 0.0, [(1, 4), (4, 5)], True)
+check([0.0, 1.0, -1.0, 1.0], 0.0, [(1, 2), (2, 3)], False)
+check([1.0, -1.0, 1.0, 0.0], 0.0, [(0, 1), (1, 2)], False)
+check([1.0, -1.0, 1.0, -1.0], 0.0, [(0, 1), (1, 2), (2, 3)], False)
+check([1.0, -1.0, 1.0, -1.0, 1.0], 0.0, [(0, 1), (1, 2), (2, 3), (3, 4)], True)
+reject([], [], 0.0, "a path needs at least one observation")
+reject([0.0, 1.0], [1.0], 0.0, "each checkpoint needs one gap")
+reject([0.0, 0.0], [1.0, -1.0], 0.0, "checkpoints must increase strictly")
+reject([1.0, 0.0], [1.0, -1.0], 0.0, "checkpoints must increase strictly")
+reject([0.0], [1.0], -0.1, "tolerance must be finite and nonnegative")
+for invalid in [float("nan"), float("inf"), float("-inf")]:
+    reject([0.0], [invalid], 0.0, "gaps must be finite")
+    reject([invalid], [1.0], 0.0, "checkpoints must be finite")
+    reject([0.0], [1.0], invalid, "tolerance must be finite and nonnegative")
+print("PASS signed gaps")

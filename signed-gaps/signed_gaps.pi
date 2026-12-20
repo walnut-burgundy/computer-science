@@ -1,0 +1,60 @@
+"""Observe strict preference changes on a sampled path, in sample order."""
+from builtins import ValueError
+from math import isfinite
+
+
+def _validate_values(values ∈ list[float]) → None:
+    if len(values) == 0:
+        raise ValueError("a path needs at least one observation")
+    for value in values:
+        if not isfinite(value):
+            raise ValueError("gaps must be finite")
+
+
+def validate_path(checkpoints ∈ list[float], values ∈ list[float]) → None:
+    """Check coordinates before interpreting brackets in path units."""
+    _validate_values(values)
+    if len(checkpoints) != len(values):
+        raise ValueError("each checkpoint needs one gap")
+    for index in range(len(checkpoints)):
+        if not isfinite(checkpoints[index]):
+            raise ValueError("checkpoints must be finite")
+        if index > 0 and checkpoints[index] <= checkpoints[index - 1]:
+            raise ValueError("checkpoints must increase strictly")
+
+
+def _preference(value ∈ float, tolerance ∈ float) → int:
+    if value > tolerance:
+        return 1
+    if value < -tolerance:
+        return -1
+    return 0
+
+
+def change_brackets(values ∈ list[float], tolerance ∈ float) → list[tuple[int, int]]:
+    """Pair the nearest opposite strict samples across any intervening ties."""
+    _validate_values(values)
+    if not isfinite(tolerance) or tolerance < 0.0:
+        raise ValueError("tolerance must be finite and nonnegative")
+    brackets ∈ list[tuple[int, int]] ← []
+    previous_sign ← 0
+    previous_index ← 0
+    for index in range(len(values)):
+        sign ← _preference(values[index], tolerance)
+        if sign != 0:
+            if previous_sign != 0 and sign != previous_sign:
+                brackets.append((previous_index, index))
+            previous_index ← index
+            previous_sign ← sign
+    return brackets
+
+
+def sign_changes(values ∈ list[float], tolerance ∈ float) → int:
+    return len(change_brackets(values, tolerance))
+
+
+def returns_to_start(values ∈ list[float], tolerance ∈ float) → bool:
+    """Both endpoints favor the same side and an interior sample favors the other."""
+    changes ← sign_changes(values, tolerance)
+    start ← _preference(values[0], tolerance)
+    return changes >= 2 and start != 0 and start == _preference(values[-1], tolerance)
