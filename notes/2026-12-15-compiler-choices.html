@@ -1,0 +1,205 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Computer Science · Which choices can the compiler make?</title><style>*{box-sizing:border-box}html{color-scheme:dark;background:#111918;color:#eef1e9;font:17px/1.57 system-ui,sans-serif}body{margin:0}main{max-width:810px;margin:auto;padding:42px 30px 72px}p{margin:.65em 0 1em}h1,h2,h3{line-height:1.14;text-wrap:balance}h1,h2{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(37px,6vw,62px);letter-spacing:-.036em;margin:22px 0 20px}h2{font-size:clamp(29px,4vw,39px);letter-spacing:-.025em;margin:12px 0 20px}h3{font-size:19px;margin:26px 0 8px}a{color:#91decb;text-underline-offset:.17em;text-decoration-thickness:.065em}a:hover{color:#ffdb9a}.small,small,figcaption,footer{font-size:14px;color:#bdc9c2}header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}header,.label{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;color:#f2c278}.lead{font:22px/1.44 Georgia,serif;color:#e0e7db}section,footer{margin-top:36px;padding-top:24px;border-top:1px solid #40524e}nav{display:flex;flex-wrap:wrap;gap:7px 21px;font-size:15px}strong,b{color:#fff}code,.num{font: .93em ui-monospace,monospace;overflow-wrap:anywhere}figure{margin:20px 0;background:#192523;border:1px solid #364a47;border-radius:12px;padding:18px}figure p{margin:8px 0}figcaption{line-height:1.5;margin-top:6px}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:#cbd8d3;font:16px system-ui,sans-serif}.eq{display:block;margin:12px 0;font:1.12em/1.6 Georgia,serif;color:#f5d498}.em{color:#f4c67d}details{margin:16px 0;border-left:2px solid #4c6b64;padding-left:16px;font-size:.95em}summary{cursor:pointer;font-weight:600;color:#9ae3cf}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:16px;line-height:1.4;margin:14px 0 16px}th,td{text-align:right;border-bottom:1px solid #354944;padding:8px 5px}th{font-size:.9em;color:#c8d5cf;font-weight:500}th:first-child,td:first-child{text-align:left}tr.active{background:#233d36;color:#b0f4db}button{background:#21312d;color:#ebf6ee;border:1px solid #658178;border-radius:6px;padding:9px 14px;font:600 15px system-ui;cursor:pointer}button[aria-pressed=true]{color:#10221d;background:#8fe4ca;border-color:#8fe4ca}button:hover{border-color:white}.buttons{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}.legend{font-size:14px;color:#cad6ce}#verdict{margin:12px 0;color:#fff;font-size:16px;line-height:1.4}#result{font-size:14px;color:#b8decf}button[hidden]{display:none}.timeline b{font-variant-numeric:tabular-nums;color:#f1c27e}blockquote{margin:1em 0;padding:0 0 0 18px;border-left:3px solid #e4b870;font:1.23em/1.45 Georgia,serif}.pair{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:18px auto 10px;max-width:460px;text-align:center}.pair svg{border:1px solid #57706a;margin-bottom:6px}.pair span{font-size:14px}li{margin:.55em 0}ul,ol{padding-left:1.4em}footer a{overflow-wrap:anywhere}@media(max-width:540px){main{padding:26px 18px 52px}html{font-size:16px}.lead{font-size:20px}figure{padding:12px 10px}th,td{padding:7px 4px}th{font-size:13px}table{font-size:15px}button{padding:8px 12px}.buttons{gap:6px}details{padding-left:12px}h3{font-size:18px}svg text{font-size:18px}.pair{gap:13px}}@media print{html,body,main,figure,td,tr.active{background:white;color:#122c29}*{color:#10221d!important}main{padding:0}details>*{display:block}summary{list-style:none}.buttons,button,#result{display:none}figure,table,h3{break-inside:avoid}a{color:#145e51!important}svg text{fill:#142923}}</style><main>
+<header><span>Computer Science &nbsp; / &nbsp; Review</span><span>15 December 2026</span></header>
+<h1>Which choices can the compiler make?</h1>
+<p class="lead">The repository often preserves the reasoning behind a choice. It’s harder to tell which advice still applies to today’s program.</p>
+<p>The clearest example is SURFER. Its design notes point to a superseded CPU route. Its proposed shader can solve a weaker problem than the renderer needs. The app already chooses between root finders by degree. That choice is worth studying before adding more candidates.</p>
+<nav><a href="#history">Earlier messages</a><a href="#rays">Jacobian test</a><a href="#changes">Recomputation</a><a href="#journal">Decision record</a></nav>
+<section id="history"><div class="label">The assignment</div><h2>What the messages add</h2>
+<div class="timeline"><p><b>July 31 – August 24.</b> In the original SURFER discussion, the inputs were the surface, the work it implied, dependencies among jobs and the widths of available paths through the machine. The desired output was a rendering plan. By August 24 the idea included recombining algorithms, estimating costs before timing, keeping the results and asking the programmer only when the answer mattered. The <a href="https://github.com/walnut-burgundy/computer-science/blob/b145b1d289b00fbfd9d300181e6fb45aecf2939e/notes/architectural-compilation.md">architecture note</a> captures that ambition.</p>
+<p><b>August 27.</b> You gave the repository an immediate job. Keep “a contemporaneous decision log” like a trader’s journal. Record what you thought before seeing the outcome, including the conditions for changing your mind. <a href="https://github.com/walnut-burgundy/computer-science/issues/42">Issue 42</a> preserves that instruction. Its <a href="https://github.com/walnut-burgundy/computer-science/issues/42#issuecomment-5561066085">September follow-up</a> asks which choices transfer to other targets, even when they share no code.</p>
+<p><b>September – October.</b> <a href="https://github.com/walnut-burgundy/computer-science/issues/67">Ordinary files and imports</a> let you descend from an intention to its implementation. <a href="https://github.com/walnut-burgundy/computer-science/issues/71">Adverbs</a> distinguish hard requirements, preferences and explicit mechanisms. The <a href="https://github.com/walnut-burgundy/computer-science/blob/b145b1d289b00fbfd9d300181e6fb45aecf2939e/notes/lowering-decision-atlas.md">October atlas</a> asks where a decision was made, how to change it and whether the change survived compilation.</p>
+<p><b>December.</b> <a href="https://github.com/walnut-burgundy/computer-science/issues/87">Tablature startup</a> and the conversation about when to rerun an FFT sharpened the question. A program can keep the same mathematical result while scheduling far less work. I found no decision replacing <a href="https://github.com/walnut-burgundy/computer-science/blob/b145b1d289b00fbfd9d300181e6fb45aecf2939e/architecture-search/examples/surfer/README.md">SURFER as the first end-to-end trial</a> or <a href="https://github.com/walnut-burgundy/computer-science/blob/b145b1d289b00fbfd9d300181e6fb45aecf2939e/architecture-search/examples/ib/README.md">IB as the second</a>. Tablature is a useful additional case.</p></div>
+<p class="small">This chronology paraphrases recovered ChatGPT messages and distinguishes them from repository proposals. The available history is partial. The links point to the corresponding project records.</p>
+<h3>A current recommendation needs a date and a reason</h3>
+<p>The <a href="https://github.com/walnut-burgundy/computer-science/blob/b145b1d289b00fbfd9d300181e6fb45aecf2939e/architecture-search/README.md#L28-L35">implementation order</a> and <a href="https://github.com/walnut-burgundy/computer-science/blob/b145b1d289b00fbfd9d300181e6fb45aecf2939e/architecture-search/examples/surfer/README.md#L20-L26">SURFER example</a> still invite a new RefC route. <a href="https://github.com/walnut-burgundy/computer-science/issues/47">The August freeze</a> and <a href="https://github.com/walnut-burgundy/computer-science/issues/9">the corrected observation plan</a> exclude it. The <a href="https://github.com/isomorphismes/algebraic-variety-explorer-mobile/blob/7ba0866f17b6efab84181a6d891bf21715680e87/README.md#L3-L21">app now has a checked Idriç Activity and a native C ray tracer</a>. It keeps Java for reference. The freeze applies to new dependencies on the code generator. The handwritten C renderer can still serve as a comparison.</p>
+<p>I would keep the original proposal as a dated record and mark the route superseded at both entry points. Someone following the instructions today should start from the real application.</p></section>
+<section id="rays"><div class="label">An experiment from this review</div>
+<h2>Two crossings between samples</h2>
+<p>Take the <a href="https://github.com/isomorphismes/algebraic-variety-explorer-mobile/blob/7ba0866f17b6efab84181a6d891bf21715680e87/README.md">Jacobian middle component</a> at level zero. A ray passes through the surface twice in the gap between two samples. The sample values have the same sign. Further bisection only works after a crossing has been detected.</p>
+<p>The <a href="https://github.com/fuego-ironworks/idris-shader-backend/blob/93308d288ce9957d03591c3afc60f0c15c8c3ec7/src/Shader/PolynomialRay.idr#L28-L60">shader primitive</a> divides the clipped ray into 16 equal intervals. Its author <a href="https://github.com/fuego-ironworks/idris-shader-backend/blob/93308d288ce9957d03591c3afc60f0c15c8c3ec7/src/Shader/PolynomialRay.idr#L96-L108">explicitly limits its promise</a> to sampled crossings. The CPU renderer <a href="https://github.com/isomorphismes/algebraic-variety-explorer-mobile/blob/7ba0866f17b6efab84181a6d891bf21715680e87/native/surfer_raytracer.c#L1448-L1465">selects its root finder by surface family degree</a> and uses <a href="https://github.com/isomorphismes/algebraic-variety-explorer-mobile/blob/7ba0866f17b6efab84181a6d891bf21715680e87/native/surfer_raytracer.c#L947-L989">Descartes subdivision</a> for higher degrees. Substituting the shader on the basis of degree alone would weaken the result.</p>
+<figure>
+<div class="label">One interval on the ray (¼, t, ⅛)</div>
+<svg viewBox="0 0 560 255" role="img" aria-labelledby="title desc"><title id="title">Two intersections between neighboring samples</title><desc id="desc">A cubic polynomial is positive at both ends of one interval, but negative near its middle. Its roots are near minus 0.199 and minus 0.169.</desc>
+<rect x="209.9642342214423" y="28" width="113.08885161058649" height="175" fill="#447568" opacity=".26"/>
+<path d="M55 190H505" stroke="#b4c2b7" stroke-width="1.2"/><text x="37" y="195" text-anchor="end">0</text><path d="M55 138H505" stroke="#435751" stroke-width="1.2"/><text x="37" y="143" text-anchor="end">2</text><path d="M55 86H505" stroke="#435751" stroke-width="1.2"/><text x="37" y="91" text-anchor="end">4</text>
+<text x="12" y="22">512 Q</text>
+<path d="M55.00 85.205L56.50 86.792L58.00 88.367L59.50 89.931L61.00 91.484L62.50 93.026L64.00 94.557L65.50 96.077L67.00 97.586L68.50 99.084L70.00 100.570L71.50 102.046L73.00 103.510L74.50 104.963L76.00 106.405L77.50 107.836L79.00 109.256L80.50 110.665L82.00 112.062L83.50 113.449L85.00 114.824L86.50 116.188L88.00 117.541L89.50 118.883L91.00 120.214L92.50 121.533L94.00 122.842L95.50 124.139L97.00 125.425L98.50 126.700L100.00 127.964L101.50 129.216L103.00 130.458L104.50 131.688L106.00 132.907L107.50 134.115L109.00 135.312L110.50 136.497L112.00 137.672L113.50 138.835L115.00 139.987L116.50 141.127L118.00 142.257L119.50 143.375L121.00 144.482L122.50 145.578L124.00 146.663L125.50 147.737L127.00 148.799L128.50 149.850L130.00 150.890L131.50 151.918L133.00 152.936L134.50 153.942L136.00 154.937L137.50 155.921L139.00 156.893L140.50 157.854L142.00 158.804L143.50 159.743L145.00 160.670L146.50 161.587L148.00 162.492L149.50 163.385L151.00 164.268L152.50 165.139L154.00 165.999L155.50 166.847L157.00 167.685L158.50 168.511L160.00 169.325L161.50 170.129L163.00 170.921L164.50 171.702L166.00 172.472L167.50 173.230L169.00 173.977L170.50 174.713L172.00 175.437L173.50 176.150L175.00 176.852L176.50 177.543L178.00 178.222L179.50 178.890L181.00 179.546L182.50 180.192L184.00 180.825L185.50 181.448L187.00 182.059L188.50 182.659L190.00 183.248L191.50 183.825L193.00 184.391L194.50 184.945L196.00 185.488L197.50 186.020L199.00 186.541L200.50 187.050L202.00 187.548L203.50 188.034L205.00 188.509L206.50 188.973L208.00 189.425L209.50 189.866L211.00 190.295L212.50 190.714L214.00 191.120L215.50 191.516L217.00 191.900L218.50 192.272L220.00 192.633L221.50 192.983L223.00 193.322L224.50 193.649L226.00 193.964L227.50 194.268L229.00 194.561L230.50 194.842L232.00 195.112L233.50 195.371L235.00 195.618L236.50 195.854L238.00 196.078L239.50 196.291L241.00 196.492L242.50 196.682L244.00 196.860L245.50 197.027L247.00 197.183L248.50 197.327L250.00 197.460L251.50 197.581L253.00 197.691L254.50 197.789L256.00 197.876L257.50 197.951L259.00 198.015L260.50 198.067L262.00 198.108L263.50 198.138L265.00 198.156L266.50 198.162L268.00 198.157L269.50 198.141L271.00 198.113L272.50 198.073L274.00 198.022L275.50 197.960L277.00 197.886L278.50 197.800L280.00 197.703L281.50 197.595L283.00 197.475L284.50 197.343L286.00 197.200L287.50 197.046L289.00 196.879L290.50 196.702L292.00 196.513L293.50 196.312L295.00 196.100L296.50 195.876L298.00 195.640L299.50 195.393L301.00 195.135L302.50 194.865L304.00 194.583L305.50 194.290L307.00 193.986L308.50 193.669L310.00 193.342L311.50 193.002L313.00 192.651L314.50 192.289L316.00 191.914L317.50 191.529L319.00 191.131L320.50 190.723L322.00 190.302L323.50 189.870L325.00 189.426L326.50 188.971L328.00 188.504L329.50 188.026L331.00 187.536L332.50 187.034L334.00 186.521L335.50 185.996L337.00 185.459L338.50 184.911L340.00 184.351L341.50 183.780L343.00 183.197L344.50 182.602L346.00 181.996L347.50 181.378L349.00 180.748L350.50 180.107L352.00 179.454L353.50 178.789L355.00 178.113L356.50 177.425L358.00 176.726L359.50 176.015L361.00 175.292L362.50 174.557L364.00 173.811L365.50 173.053L367.00 172.284L368.50 171.502L370.00 170.709L371.50 169.905L373.00 169.088L374.50 168.260L376.00 167.421L377.50 166.569L379.00 165.706L380.50 164.832L382.00 163.945L383.50 163.047L385.00 162.137L386.50 161.215L388.00 160.282L389.50 159.337L391.00 158.380L392.50 157.412L394.00 156.431L395.50 155.439L397.00 154.436L398.50 153.420L400.00 152.393L401.50 151.354L403.00 150.303L404.50 149.241L406.00 148.167L407.50 147.081L409.00 145.983L410.50 144.874L412.00 143.752L413.50 142.619L415.00 141.475L416.50 140.318L418.00 139.150L419.50 137.970L421.00 136.778L422.50 135.574L424.00 134.359L425.50 133.131L427.00 131.892L428.50 130.642L430.00 129.379L431.50 128.104L433.00 126.818L434.50 125.520L436.00 124.210L437.50 122.889L439.00 121.555L440.50 120.210L442.00 118.853L443.50 117.484L445.00 116.103L446.50 114.711L448.00 113.306L449.50 111.890L451.00 110.462L452.50 109.022L454.00 107.570L455.50 106.106L457.00 104.631L458.50 103.144L460.00 101.644L461.50 100.133L463.00 98.610L464.50 97.076L466.00 95.529L467.50 93.970L469.00 92.400L470.50 90.818L472.00 89.224L473.50 87.618L475.00 86.000L476.50 84.370L478.00 82.728L479.50 81.075L481.00 79.409L482.50 77.732L484.00 76.042L485.50 74.341L487.00 72.628L488.50 70.903L490.00 69.166L491.50 67.417L493.00 65.657L494.50 63.884L496.00 62.099L497.50 60.303L499.00 58.494L500.50 56.674L502.00 54.842L503.50 52.997L505.00 51.141" stroke="#91e1c9" stroke-width="3.4" fill="none"/>
+<circle cx="209.9642342214423" cy="190" r="4.5" fill="#f6fff9"/><text x="209.9642342214423" y="227" text-anchor="middle">−0.199</text><circle cx="323.0530858320288" cy="190" r="4.5" fill="#f6fff9"/><text x="323.0530858320288" y="227" text-anchor="middle">−0.169</text>
+<circle data-level="8" cx="55" cy="85.20528002790574" r="6.3" fill="#f5bc73" stroke="#192523" stroke-width="2" /><circle data-level="128" cx="111.25000000000003" cy="137.08575707765112" r="6.3" fill="#f5bc73" stroke="#192523" stroke-width="2" style="display:none"/><circle data-level="64" cx="167.49999999999994" cy="173.23005926681338" r="6.3" fill="#f5bc73" stroke="#192523" stroke-width="2" style="display:none"/><circle data-level="128" cx="223.75" cy="193.48648672118924" r="6.3" fill="#f5bc73" stroke="#192523" stroke-width="2" style="display:none"/><circle data-level="32" cx="280" cy="197.7033395665752" r="6.3" fill="#f5bc73" stroke="#192523" stroke-width="2" style="display:none"/><circle data-level="128" cx="336.25000000000006" cy="185.728917928768" r="6.3" fill="#f5bc73" stroke="#192523" stroke-width="2" style="display:none"/><circle data-level="64" cx="392.5" cy="157.41152193356473" r="6.3" fill="#f5bc73" stroke="#192523" stroke-width="2" style="display:none"/><circle data-level="128" cx="448.75" cy="112.59945170676133" r="6.3" fill="#f5bc73" stroke="#192523" stroke-width="2" style="display:none"/><circle data-level="16" cx="504.99999999999994" cy="51.141007374155265" r="6.3" fill="#f5bc73" stroke="#192523" stroke-width="2" />
+<text x="55" y="227" text-anchor="middle">−0.240</text><text x="505" y="227" text-anchor="middle">−0.120</text><text x="548" y="196">t</text></svg>
+<div class="legend"><span class="em">●</span> Samples &nbsp; · &nbsp; <span style="color:#91e1c9">Curve</span> &nbsp; · &nbsp; White dots mark roots</div>
+<p class="small">Equal intervals along the full ray</p>
+<div class="buttons" id="choices"><button data-count="8" aria-pressed="false">8</button><button data-count="16" aria-pressed="true">16</button><button data-count="32" aria-pressed="false">32</button><button data-count="64" aria-pressed="false">64</button><button data-count="128" aria-pressed="false">128</button></div>
+<div id="verdict" aria-live="polite">16 intervals miss both roots. All 17 samples are positive.</div>
+<figcaption>The plot shows the same part of the ray at every setting. Changing the spacing only changes the samples. The cubic is drawn at 512 times its original height.</figcaption>
+</figure>
+<details><summary>Check the polynomial by hand</summary>
+<p>Substitute the coordinates into the app’s equation.</p>
+<div class="eq">Q(x,y,z) = y + 3x(1+xy)²z + 3xy²(4+3xy)<br>512 Q(¼,t,⅛) = 288t³ + 1539t² + 536t + 48</div>
+<p><a href="https://github.com/isomorphismes/algebraic-variety-explorer-mobile/blob/7ba0866f17b6efab84181a6d891bf21715680e87/native/surfer_raytracer.c#L1388-L1409">Clipping to the unit sphere</a> gives −√59/8 ≤ t ≤ √59/8. The two neighboring samples are at −√59/32 and −√59/64. Their Q values are about +0.007872 and +0.010431. Between them, Q(¼,−3/16,⅛) = −75/131072. This already proves two distinct intersections. Numerically the roots are −0.19870584 and −0.16854432. The third root lies outside the sphere.</p>
+</details>
+<h3>A grid of parallel rays</h3>
+<p>I chose a square grid of parallel rays in surface coordinates, with the viewing direction along increasing y. Of <strong>12,849 rays</strong> through the open unit disk, 7,075 intersect Q = 0. The sampled search missed <strong>26 of those 7,075</strong> at 16 intervals. Every one of the 26 had two distinct intersections.</p>
+<table aria-label="Crossing results by subdivision budget"><thead><tr><th>Intervals</th><th>Sampled<br>missed hits</th><th>Adaptive<br>undecided</th><th>Of those,<br>true hits</th></tr></thead><tbody><tr data-row="8" class=""><td>8</td><td>116</td><td>258</td><td>150</td></tr><tr data-row="16" class="active"><td>16</td><td>26</td><td>44</td><td>26</td></tr><tr data-row="32" class=""><td>32</td><td>12</td><td>14</td><td>12</td></tr><tr data-row="64" class=""><td>64</td><td>2</td><td>2</td><td>2</td></tr><tr data-row="128" class=""><td>128</td><td>0</td><td>0</td><td>0</td></tr></tbody></table>
+<p class="small">The first method samples a uniform grid. The second subdivides only ambiguous intervals to the indicated maximum resolution. Equal resolution can have different costs.</p>
+<p>I tested a mathematical alternative that examines polynomial coefficients over each interval. It can prove the interval empty, isolate a first root or return <strong>undecided</strong>. At depth four it certified 5,756 misses and 7,049 hits. The 44 undecided rays included all 26 missed hits and 18 empty rays. Those are the ones to examine more closely. The test found no incorrect definitive answers.</p>
+<p>At depth seven this method settled every ray in this grid. Different views can still produce arbitrarily close roots. These are exact calculations on synthetic rays. They do not measure GPU speed, floating-point accuracy, pixels on the C67 or the cause of a slow frame.</p>
+<details><summary>Reproduce the grid and inspect the results</summary>
+<p>Choose integers i and j with i² + j² &lt; 4096. Set x = i/64, z = j/64 and let y run from −√(4096−i²−j²)/64 to its positive counterpart. The resulting polynomial is at most cubic. The grid is a stress test with a fixed orientation, so its miss fraction cannot be extrapolated to an arbitrary camera.</p>
+<p>For the reference I counted roots by the change in Sturm sign variations between endpoints. Each sign reduces to the sign of an integer plus an integer times a square root, evaluated exactly. There are 5,774 rays with zero roots, 2,079 with one and 4,996 with two. A separate numerical root calculation reproduced those totals and the same 26 missed rays.</p>
+<p>For the adaptive test write a cubic on the interval [a,b] in the Bernstein basis. Let h = b−a. The four coefficients are</p>
+<div class="eq">f(a), &nbsp; f(a) + h f′(a)/3, &nbsp; f(b) − h f′(b)/3, &nbsp; f(b).</div>
+<p>With no sign change after discarding zeros, the nonnegative basis functions give one strict sign throughout the interior. One change with nonzero endpoints gives exactly one interior root. To see uniqueness, set u = (t−a)/(b−t). After multiplying by (1+u)³ the coefficients have the same signs. Divide by the power of u at the sign break. The lower powers on one side decrease in magnitude and the higher powers on the other side increase or stay constant. They meet once.</p>
+<p>Handle endpoint roots explicitly. Split ambiguous intervals in half, nearer side first. Stop on an unresolved nearer interval. This checks whether a first root can be isolated, without refining its position to a rendering tolerance. The uniform method is scored on hit versus miss only. For rounded arithmetic every uncertain sign would need an error bound or further investigation.</p>
+<p>Select a resolution in the graph, then run the exact calculation locally. The table export gives the grid coordinates, reference root count, sampled hit flag and adaptive result for every ray.</p>
+<div class="buttons"><button id="run">Recheck 16 intervals</button><button id="save" hidden>Save ray table</button></div><div id="result" role="status"></div>
+</details>
+<h3>When an edge mask hides a whole line</h3>
+<p>All 15 tests in the host suite passed, including the ones for the <a href="https://github.com/walnut-burgundy/computer-science/blob/b145b1d289b00fbfd9d300181e6fb45aecf2939e/gpu-renderer-contract/contract.py#L86-L129">image comparison</a>. I then compared these two 8 × 3 images, marking only the middle row as edges.</p>
+<figure><div class="pair"><div><svg viewBox="0 0 80 30" role="img" aria-label="White central stripe on black"><rect width="80" height="30" fill="#000"/><rect y="10" width="80" height="10" fill="#fff"/></svg><span>Reference</span></div><div><svg viewBox="0 0 80 30" role="img" aria-label="All black"><rect width="80" height="30" fill="#000"/></svg><span>Candidate</span></div></div><figcaption>All eight white pixels disappeared. The maximum channel difference was 255. The comparison returned equivalent. Clearing the edge mask made it reject the same pair.</figcaption></figure>
+<p>The exemption is deliberate for cross-rasterizer differences. It can excuse an entire narrow feature. I would check hit or miss and first depth before comparing final color, retaining the existing image check for its narrower purpose. This lab runs separately from the app.</p></section><section id="changes"><div class="label">The common question</div><h2>What did the last input change?</h2>
+<p>A compiler can often discover which work is still valid if it can see the dependencies, effects and lifetimes. The decision about keeping that work in memory also depends on how frequently it will be reused, how expensive it is to reproduce and what it displaces.</p>
+<h3>SURFER · Turn the camera</h3>
+<p><a href="https://github.com/isomorphismes/algebraic-variety-explorer-mobile/blob/7ba0866f17b6efab84181a6d891bf21715680e87/c-lua/idric/AVEActivity.idric#L64-L74">Camera changes</a> can start another render. For each request that proceeds, <a href="https://github.com/isomorphismes/algebraic-variety-explorer-mobile/blob/7ba0866f17b6efab84181a6d891bf21715680e87/c-lua/idric/AVERenderController.idric#L28-L35">prepare_request</a> parses, expands and copies the formula. The <a href="https://github.com/isomorphismes/algebraic-variety-explorer-mobile/blob/7ba0866f17b6efab84181a6d891bf21715680e87/c-lua/idric/AVERenderController.idric#L120-L147">worker timer</a> includes that work and bitmap rendering. It ends before display. The reported 564 ms cannot tell us how much time went into either part.</p>
+<p>Keep the formula and expansion limits fixed. Reuse the immutable prepared surface across rotations. Rebuild the view-dependent work. A distinct experiment would share only the immutable part of <a href="https://github.com/isomorphismes/algebraic-variety-explorer-mobile/blob/7ba0866f17b6efab84181a6d891bf21715680e87/native/surfer_raytracer.c#L2114-L2140">tile initialization</a> across a frame. Keep worker scratch space separate. Changing the formula or limits, cancelling a frame and replacing the last accepted frame all test whether reuse is safe.</p>
+<h3>Tablature · Raise the song one semitone</h3>
+<p>The <a href="https://github.com/dilapidated-shed/tablature/blob/193cca9b8042486700ea389130adb7549120e22d/docs/interaction-cache.md#L104-L123">older Android emulator record</a> attributes 3,167 of 5,361 ms across 26 taps to chart rendering and another 1,603 ms to the checked transition. That breakdown cannot attribute the time to one compiler choice.</p>
+<p>On the <a href="https://github.com/dilapidated-shed/tablature/blob/0c74f95880d8d1c82453af4848cc81212b33fb86/contingency/app.lua#L231-L284">combined candidate</a>, successful warm transposition can send only reader metadata across the checked boundary. Yet it encodes the entire library to verify the starting snapshot, again after restoring the library, and once more in <a href="https://github.com/dilapidated-shed/tablature/blob/0c74f95880d8d1c82453af4848cc81212b33fb86/contingency/app.lua#L742-L755">the normal save path</a>. Hold the selected song fixed and grow only the unrelated library. Count full encodes and measure tap latency while preserving the exact saved bytes and retry behavior.</p>
+<p>The <a href="https://github.com/walnut-burgundy/computer-science/blob/b145b1d289b00fbfd9d300181e6fb45aecf2939e/notes/lowering-decision-atlas.md#L25-L34">atlas</a> points to a <code>main</code> ref that no longer resolved for android-NDK. It also omits the relevant managed arithmetic. Tablature <a href="https://github.com/dilapidated-shed/tablature/blob/0c74f95880d8d1c82453af4848cc81212b33fb86/Makefile.idric#L102-L105">requests managed exports</a>. Its <a href="https://github.com/dilapidated-shed/tablature/blob/0c74f95880d8d1c82453af4848cc81212b33fb86/.github/workflows/idric-chordreader.yml#L48-L52">pinned backend</a> <a href="https://github.com/isomorphisms/android-NDK/blob/6e1c9619a96f28494ad891a32a06edfb72f3e25b/dex/idric/src/Backend/DEX/Codegen.idr#L694-L728">selects a different plan</a> than ordinary exports, although both can say <code>checked-platform</code>. <a href="https://github.com/isomorphisms/android-NDK/blob/6e1c9619a96f28494ad891a32a06edfb72f3e25b/dex/idric/src/Backend/DEX/Heap.idr#L152-L192">Heap.idr</a> handles fixed-width numbers through the managed integer representation. The <a href="https://github.com/isomorphisms/android-NDK/blob/a2c30add7bb9fda06e00958b5fca960849e903ac/dex/idric/src/Backend/DEX/Heap.idr#L414-L423">newer backend</a> still restores width after managed arithmetic. This is a separate cost to isolate with identical application input.</p>
+<h3>Fourier Voice · Change the display</h3>
+<p>Your FFT question belongs here. If the audio samples, window, transform length and analysis parameters are unchanged, a display-only change need not recompute the spectrum. A new sample window must be distinguished even when the same buffer is reused. A compiler that sees the whole calculation can infer this. A fragment stage handed only a texture cannot infer the producer’s dependencies from that texture alone.</p>
+<p>The <a href="https://github.com/walnut-burgundy/computer-science/blob/b145b1d289b00fbfd9d300181e6fb45aecf2939e/architecture-search/calculations/pauli-wegert-rotation-cost.md">Pauli estimate</a> already shows what a useful calculation looks like. Moving a linear rotation out of a depth loop cuts the counted rotation arithmetic from 3,698,688 to 1,056,768 operations under the stated assumptions. The <a href="https://github.com/isomorphismes/pauli/blob/6733e5277eef9ec7fd062d5f7d760e6b54f65e8f/android/native/pauli_volume_image.c#L94-L140">checked source</a> still rotates per sample. Repeated addition changes rounding, and the field evaluation may dominate either way.</p></section>
+<section id="journal"><div class="label">What I would keep</div><h2>Decisions that can be checked again</h2>
+<p>One of the most useful notes is <a href="https://github.com/walnut-burgundy/computer-science/blob/bd8ad6f9d41a4c6c2e2b0da4c78da6c87ccb7eb7/compiler-dialogue-and-adverbs.md#L84-L157">off the default branch</a>. If the relevant fact becomes known only at runtime, the selector can itself be a small program. Someone should be able to read it, change it and see which case ran.</p>
+<p>The <a href="https://github.com/isomorphisms/ib/blob/9852acb3f8c1598fbc0393a9a223d3b9edef495a/src/IB/Reflow.idric#L37-L52">IB reflow experiment</a> maps eight adverbs to eight named methods. But minimizing the worst gap and minimizing the sum of squared gaps are different objectives. The stronger demonstration is <a href="https://github.com/isomorphisms/ib/blob/9852acb3f8c1598fbc0393a9a223d3b9edef495a/src/IB/Reflow/Incremental.idric#L37-L62">paragraph reuse</a>. Width, manner, measurement identity and source segments must agree. The <a href="https://github.com/isomorphisms/ib/blob/4a7380c5f25409443c5e8c1ae17bd358372012fc/src/IB/Reflow/Source.idric#L195-L221">source-offset version</a> also refuses unsupported modes. These are branch examples. The <a href="https://github.com/walnut-burgundy/computer-science/blob/b145b1d289b00fbfd9d300181e6fb45aecf2939e/architecture-search/algorithms/source-bound-reflow.md#L1-L7">dated status</a> predates a <a href="https://github.com/isomorphisms/ib/actions/runs/39344768139">passing host check</a>. Native reader behavior remains a separate question.</p>
+<details><summary>A second exact example from the multiplication branch</summary>
+<p><a href="https://github.com/walnut-burgundy/computer-science/blob/d83a9f08b275d57dc31da6d9ffecc19246b8bb9e/examples/autogenerated/mul-0/Model.idr#L162-L187">The branch model</a> multiplies two four-coefficient polynomials modulo x⁴ + 1. It compares direct convolution with packing the coefficients into base 4096, multiplying integers and unpacking signed digits. The <a href="https://github.com/walnut-burgundy/computer-science/blob/d83a9f08b275d57dc31da6d9ffecc19246b8bb9e/examples/autogenerated/mul-0/evidence/final-results.json#L14-L61">recorded host run</a> gives 169 matches out of 169 on its small inputs.</p>
+<p>If each input coefficient has magnitude at most B, a coefficient of the ordinary product is bounded by 4B². The balanced digits cover −2048 through 2047. All inputs through B = 22 fit. At B = 23, square 23(1+x+x²+x³). The central coefficient 2116 becomes −1980 with a carry into x⁴, which reduces to −1.</p>
+<p class="eq">Direct &nbsp; (−1058, 0, 1058, 2116)<br>12-bit digits &nbsp; (−1059, 0, 1058, −1980)</p>
+<p>I checked the arithmetic separately. Base 8192 recovers the correct result. This deliberately exceeds the model’s ±6 test domain. The bound tells the compiler when to widen or reject the packing before comparing cost.</p></details>
+<h3>The next journal entry I’d write</h3>
+<blockquote>When only the camera moves, how much of the previous frame’s work remains valid?</blockquote>
+<p><b>Prediction before measurement.</b> After the first frame, a retained prepared surface should eliminate formula expansions on unchanged inputs. If preparation accounts for only a small share of worker time, the maximum saving from removing it is equally small. There is no estimate of that share yet.</p>
+<p><b>Test.</b> Replay the same camera path on the same build and device, alternating reuse on and off. Fix formula, limits, resolution, quality and worker count. Record preparation, view setup, tracing, presentation and touch-to-visible time separately. Compare first hits, normals and image output. Check cancellation, memory ownership and stale results under edits.</p>
+<p><b>Revisit.</b> Reject reuse on any stale result. If preparation disappears without a meaningful latency reduction, record the result and move the timing investigation to the dominant stage. Preserve the failed prediction alongside the successful one.</p>
+<p><b>How long and how wide.</b> For one rotation, the serial work before the tiles start is paid in full. If tiles are independent and workers are equally capable, the time for that phase is bounded below by the larger of the slowest tile time and total tile work divided by the number of workers. Add the serial preparation and publication times if they cannot overlap that phase. A slow tile and a large serial prefix call for different changes. Recording both would recover the question you started with in July.</p></section>
+<footer>Read-only review of <a href="https://github.com/walnut-burgundy/computer-science">walnut-burgundy/computer-science</a> at <a href="https://github.com/walnut-burgundy/computer-science/commit/b145b1d289b00fbfd9d300181e6fb45aecf2939e">b145b1d289b0</a> on <code>how-long+how-wide</code>. I reviewed the project’s issue history and selected implementation sources, including separate branches. The ray and packing examples are independent calculations. The image experiment ran against the host test code. No repository changes, application builds or phone measurements were made for this review.</footer></main><script>
+function classifyRays(maxDepth) {
+  const count = 2 ** maxDepth
+  const scale = BigInt(count)
+  const radius = 64n
+  const V = radius * scale
+  const sign = value => value > 0n ? 1 : value < 0n ? -1 : 0
+  const records = []
+  for (let column = -63; column <= 63; column++) {
+    for (let row = -63; row <= 63; row++) {
+      const x = BigInt(column), z = BigInt(row)
+      const R = radius * radius - x*x - z*z
+      if (R <= 0n) continue
+      function signOfSurd(p,q) {
+        if (!p) return sign(q)
+        if (!q || sign(p) === sign(q)) return sign(p)
+        return sign(p) * sign(p*p - q*q*R)
+      }
+      // Coefficients of 64⁴ Q(column/64, t, row/64).
+      const a = 9n*x*x*radius**2n
+      const b = 12n*x*radius**3n + 3n*x**3n*z
+      const c = radius**4n + 6n*x*x*z*radius
+      const d = 3n*x*z*radius**2n
+      // t = u sqrt(R)/V. Return the sign of f(t) + step sqrt(R) f'(t)/(3 V).
+      function coefficientSign(u,step=0n) {
+        const even = 3n*V*(d*V*V+b*u*u*R)+2n*step*b*u*V*R
+        const odd = 3n*u*(c*V*V+a*u*u*R)+step*(c*V*V+3n*a*u*u*R)
+        return signOfSurd(even,odd)
+      }
+      // Sturm chain evaluated at an outer endpoint. For x=0 only f and f' remain.
+      const L=2n*b*b-6n*a*c, M=b*c-9n*a*d
+      const K=-(3n*a*M*M-2n*b*M*L+c*L*L)
+      function changes(sequence) {
+        const nonzero=sequence.filter(Boolean)
+        return nonzero.slice(1).filter((s,i)=>s!==nonzero[i]).length
+      }
+      function variations(side) {
+        return changes([coefficientSign(side*scale),
+          signOfSurd(c*radius**2n+3n*a*R,side*2n*b*radius),
+          signOfSurd(M*radius,side*L),sign(K)])
+      }
+      if ((a && (!L || !K)) || !coefficientSign(-scale) || !coefficientSign(scale))
+        throw Error('Grid outside the verified Sturm cases')
+      const roots = variations(-1n)-variations(1n)
+      function findsSampledCrossing() {
+        const initial=coefficientSign(-scale)
+        for(let u=-scale+2n; u<=scale; u+=2n)
+          if(coefficientSign(u)!==initial) return true
+        return false
+      }
+      function firstIntersection(left,right,depth) {
+        const start=coefficientSign(left), end=coefficientSign(right)
+        if (!start) return 'endpoint'
+        const variations=changes([start,coefficientSign(left,right-left),
+          coefficientSign(right,left-right),end])
+        if (!variations) return end ? 'empty' : 'endpoint'
+        if (variations===1 && end) return 'isolated'
+        if (depth===maxDepth) return 'undecided'
+        const middle=(left+right)/2n
+        const nearer=firstIntersection(left,middle,depth+1)
+        return nearer==='empty' ? firstIntersection(middle,right,depth+1) : nearer
+      }
+      const sampled=+findsSampledCrossing()
+      const certified=firstIntersection(-scale,scale,0)
+      if ((certified!=='undecided' && ((certified==='empty')!==(!roots))) ||
+          (!roots && sampled)) throw Error('Root count disagreement')
+      records.push([column,row,roots,sampled,certified])
+    }
+  }
+  return records
+}
+let resolution=16
+let rows
+const run=document.querySelector('#run')
+const save=document.querySelector('#save')
+const outcome=document.querySelector('#result')
+const verdict=document.querySelector('#verdict')
+for(const btn of document.querySelectorAll('button[data-count]')){
+  btn.addEventListener('click',()=>{
+    resolution=Number(btn.dataset.count)
+    for(const other of document.querySelectorAll('[data-count]')) other.setAttribute('aria-pressed',String(other===btn))
+    for(const row of document.querySelectorAll('[data-row]')) row.classList.toggle('active',Number(row.dataset.row)===resolution)
+    for(const dot of document.querySelectorAll('[data-level]')) dot.style.display=resolution%Number(dot.dataset.level)===0?'':'none'
+    if(resolution===8) verdict.textContent='8 intervals miss both roots. Only the left sample falls in this view.'
+    else if(resolution===16)verdict.textContent='16 intervals miss both roots. All 17 samples are positive.'
+    else verdict.textContent=resolution+' intervals expose a negative sample between these two roots. The first crossing is bracketed.'
+    save.hidden=true
+    outcome.textContent=''
+    run.textContent='Recheck '+resolution+' intervals'
+  })
+}
+run.addEventListener('click',()=>{
+  const n=resolution
+  run.disabled=true
+  save.hidden=true
+  outcome.textContent='Checking all rays…'
+  setTimeout(()=>{
+    try {
+      const data=classifyRays(Math.log2(n))
+      if(n!==resolution) return
+      const actual=[data.filter(r=>r[2]&&!r[3]).length,data.filter(r=>r[4]==='undecided').length,data.filter(r=>r[2]&&r[4]==='undecided').length]
+      const expected=Array.from(document.querySelector('tr.active').cells).slice(1).map(c=>Number(c.textContent))
+      if(data.length!==12849||data.filter(r=>r[2]).length!==7075||actual.some((v,i)=>v!==expected[i]))throw Error('Result differs from the table.')
+      rows=data
+      outcome.textContent='Verified 12,849 rays at '+n+' intervals. '+actual[0]+' missed hits, '+actual[1]+' undecided, '+actual[2]+' true hits among them.'
+      save.hidden=false
+    } catch(error){outcome.textContent=error.message}
+    finally{run.disabled=false}
+  },25)
+})
+save.addEventListener('click',()=>{
+  const body=['i\tj\troot_count\tsampled_hit\tadaptive_result',...rows.map(row=>row.join('\t'))].join('\n')+'\n'
+  const anchor=document.createElement('a')
+  const url=URL.createObjectURL(new Blob([body],{type:'text/tab-separated-values;charset=utf-8'}))
+  anchor.href=url
+  anchor.download='Jacobian-rays-'+resolution+'.tsv'
+  anchor.click()
+  setTimeout(()=>URL.revokeObjectURL(url),2000)
+})
+</script></html>
