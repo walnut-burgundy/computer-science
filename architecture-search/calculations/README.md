@@ -8,4 +8,5 @@ Derived summaries should be reproducible from their inputs. A calculation can ru
 
 ## Worked estimates
 
-- [Pauli and Wegert rotation](pauli-wegert-rotation-cost.md): source-derived operation counts, a 3.5× reduction in rotation-only arithmetic from ray-level reuse (not measured frame speed), and explicit unmeasured alternatives.
+- [When does alternating two Pauli rays help?](pauli-ray-interleaving.md) uses max-plus geometry to separate the effect of reordering additions from that of producing samples earlier.
+- [Pauli and Wegert rotation](pauli-wegert-rotation-cost.md) estimates arithmetic for the October camera and compares alternative ways to rotate a ray.

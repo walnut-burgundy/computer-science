@@ -1,0 +1,120 @@
+module Rays
+
+import Data.List
+import Data.Text
+import System
+
+-- One release per RGB contribution. Each list is in increasing depth order.
+data Ray = A | B
+
+blocked, alternating : List Ray
+blocked = replicate 28 A ++ replicate 28 B
+alternating = concat (replicate 28 [A, B])
+
+record Clock where
+  constructor Next
+  free, ready_a, ready_b : Number
+
+-- Start red and green together, blue one cycle later. A ray's next
+-- red and green must wait four cycles. Blue then also has its operand.
+issue : List Ray → List Number → List Number → Clock → Maybe Number
+issue [] [] [] clock = Just (free clock + 3)
+issue (A :: rest) (time :: more) bs clock =
+  let start = max time (max (free clock) (ready_a clock)) in
+  issue rest more bs (Next (start + 2) (start + 4) (ready_b clock))
+issue (B :: rest) as (time :: more) clock =
+  let start = max time (max (free clock) (ready_b clock)) in
+  issue rest as more (Next (start + 2) (ready_a clock) (start + 4))
+issue _ _ _ _ = Nothing
+
+finish : List Ray → List Number → List Number → Maybe Number
+finish order as bs =
+  if length as ≟ 28 && length bs ≟ 28
+    then issue order as bs (Next 0 0 0)
+    else Nothing
+
+-- Independent longest-path expression. A late contribution at depth i
+-- still has 27 - i descendants on that ray.
+frontier : List Number → Number
+frontier times =
+  foldl max 0 (zipWith (\time, remaining ⇒ time + 4 × remaining)
+                       times (reverse [0..27]))
+
+-- Two requests cannot consume the same release. Changing only the issue
+-- order keeps the original lists. Changing the producer deals releases
+-- alternately to A and B instead.
+deal : List Number → (List Number, List Number)
+deal (a :: b :: more) =
+  let (as,bs) = deal more in (a :: as, b :: bs)
+deal rest = (rest, [])
+
+compare_orders : List Number → Maybe (Number, Number, Number)
+compare_orders times = do
+  let as = take 28 times
+  let bs = drop 28 times
+  let (paired_a,paired_b) = deal times
+  serial ← finish blocked as bs
+  consumer ← finish alternating as bs
+  both ← finish alternating paired_a paired_b
+  let u = frontier as
+  let v = frontier bs
+  if serial ≟ 5 + max (u + 110) v &&
+     consumer ≟ 5 + max (u + 2) v &&
+     both ≟ 5 + max (frontier paired_a + 2) (frontier paired_b)
+    then Just (serial, consumer, both)
+    else Nothing
+
+uniform : Number → List Number
+uniform gap = map (× gap) [0..55]
+
+-- 27 gaps of the first size, one of size 4, then 27 of the second.
+bursts : Number → Number → List Number
+bursts first second =
+  map (× first) [0..27] ++ map (\i ⇒ 27 × first + 4 + i × second) [0..27]
+
+verify : Text → List Number → (Number, Number, Number) → IO ()
+verify label times expected = do
+  Just actual ← pure (compare_orders times)
+    | Nothing ⇒ do putStrLn (label ++ " invalid trace or path mismatch")
+                   exitFailure
+  let (serial,consumer,both) = actual
+  putStrLn (label ++ " | " ++ show serial ++ " | " ++ show consumer ++ " | " ++ show both)
+  if actual ≟ expected then pure () else exitFailure
+
+-- Exercise every integer separation across both boundaries, including
+-- cases in which the consumer must wait for the second ray.
+check_offset : Number → Bool
+check_offset delay =
+  let as = replicate 28 0
+      bs = replicate 28 delay in
+  finish blocked as bs ≟ Just (113 + max 110 delay) &&
+  finish alternating as bs ≟ Just (113 + max 2 delay)
+
+-- Delay just one contribution. Each depth must carry its own remaining
+-- chain, even when all the other samples are available at cycle zero.
+check_depth : Number → Bool
+check_depth depth =
+  let as = map (\i ⇒ if i ≟ depth then 200 else 0) [0..27]
+      bs = replicate 28 0
+      critical = 200 + 4 × minus 27 depth in
+  frontier as ≟ critical &&
+  finish blocked as bs ≟ Just (critical + 115) &&
+  finish alternating as bs ≟ Just (critical + 7)
+
+main : IO ()
+main = do
+  putStrLn "gaps | blocked | alternate adds | alternate production and adds"
+  verify "gap 2" (uniform 2) (223,169,115)
+  verify "gap 3" (uniform 3) (223,197,170)
+  verify "gap 4" (uniform 4) (225,225,225)
+  verify "gap 6" (uniform 6) (335,335,335)
+  verify "6 then 2" (bursts 6 2) (279,279,225)
+  verify "2 then 6" (bursts 2 6) (225,225,225)
+  let times = replicate 28 0
+  let invalid_order = replicate 29 A ++ replicate 27 B
+  if all check_offset [0..120] && all check_depth [0..27] &&
+     finish invalid_order times times ≟ Nothing &&
+     finish blocked times (replicate 27 0) ≟ Nothing &&
+     finish alternating times (replicate 29 0) ≟ Nothing
+    then putStrLn "PASS paths, offsets, individual depths and malformed traces"
+    else exitFailure

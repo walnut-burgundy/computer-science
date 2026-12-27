@@ -9,6 +9,7 @@ This repository currently contains these related kinds of material:
 - a deliberately small executable [`gpu-renderer-contract/`](gpu-renderer-contract/) lab which turns renderer/backend failure modes into dependency-free contract tests.
 - the executable [MC-01 reading-source audit](integer-multiplication/workloads/reading/README.md), which validates bibliography identities, source trails and explicit reading/access gaps for mathematical multiplication workloads.
 - [Signed gaps](signed-gaps/README.md) detects changes of preference along a sampled path and shows how endpoint checks can miss them in a recorded Pythia experiment.
+- [When does alternating two Pauli rays help?](architecture-search/calculations/pauli-ray-interleaving.md) uses a runnable example to find where the critical path switches between two pixels.
 
 The top-level catalogs are intentionally not being moved merely to make the tree look uniform. Several were requested as independently browsable references. The `architecture-search/` directory is the boundary for the planner experiment.
 
