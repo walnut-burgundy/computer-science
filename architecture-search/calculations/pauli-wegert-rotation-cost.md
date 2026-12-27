@@ -2,17 +2,22 @@
 
 **Status:** paper arithmetic only (2026-10-24). No optimizer, numerical equivalence run, benchmark, target speedup, or acceptance is claimed.
 
+**Which Pauli?** This estimate describes the October source pinned below.
+The interactive viewer at c8f4764 already combines indexed ray coordinates
+with direct Cartesian evaluation and cached radial weights. See
+[when alternating two rays helps](pauli-ray-interleaving.md) for the loop used on a drag.
+
 ## Decision boundary
 
 ComputerScience should own the conservative calculation, candidate comparison, assumptions, and a traceable recommendation. Pauli and Wegert own their application math and implementations. A stable DEX emitter or native/GLSL compiler should carry out a chosen plan, not secretly choose a mathematical algorithm.
 
-Pauli's current production viewer uses Android NativeActivity, native C, and GLES, **without application DEX**. Its direct data path therefore belongs in native code or GPU data, not DEX. Wegert also has a NativeActivity renderer. A future ART/DEX consumer may be evaluated separately.
+Pauli's October viewer uses Android NativeActivity, native C, and GLES, **without application DEX**. Its direct data path therefore belongs in native code or GPU data, not DEX. Wegert also has a NativeActivity renderer. A future ART/DEX consumer may be evaluated separately.
 
 **Pinned source:** [Pauli commit 8b8fa661](https://github.com/isomorphismes/pauli/commit/8b8fa6614efd80dd48cfe8787e800fd0446592e5), especially [volume render](https://github.com/isomorphismes/pauli/blob/8b8fa6614efd80dd48cfe8787e800fd0446592e5/android/native/pauli_volume_image.c), [orbital evaluator](https://github.com/isomorphismes/pauli/blob/8b8fa6614efd80dd48cfe8787e800fd0446592e5/android/native/pauli_orbital.c), and [native renderer notes](https://github.com/isomorphismes/pauli/blob/8b8fa6614efd80dd48cfe8787e800fd0446592e5/android/native/README.md).
 
 ## Baseline: count the work before timing it
 
-Current Pauli volume renderer:
+The Pauli volume renderer at 8b8fa661 uses the following sampling grid.
 
 - 128 × 128 pixel-center positions, spanning ±1.08 on both axes.
 - Pixel centers: u ≝ −1.08 + 2.16 × (pixel_x + 0.5) ÷ 128; similarly for v.
@@ -20,7 +25,7 @@ Current Pauli volume renderer:
 - Every inside pixel uses **28** depth samples.
 - Total: **11,008 × 28 = 308,224** field evaluations per frame.
 
-The current rotate-into-orbital function applies yaw, then pitch, to each depth sample:
+The October camera applies yaw, then pitch, to each depth sample.
 
 - yaw_x ≝ cos(yaw) × x + sin(yaw) × z
 - yaw_z ≝ −sin(yaw) × x + cos(yaw) × z
@@ -39,7 +44,7 @@ Paper totals for rotation alone:
 
 These figures exclude three scale-by-radius multiplications per sample, field evaluation, ray integration, rendering, upload and frame presentation. They are **not clock cycles or execution times**.
 
-## Candidate A: rotate each ray once (recommended first experiment)
+## Candidate A: rotate each ray once
 
 For fixed rotation R and ray p(t) ≝ p₀ + t d, linearity gives
 
@@ -55,7 +60,7 @@ A deliberately conservative instruction-independent arithmetic estimate:
 | Additions | 11,008 × (4 for first sample + 27 × 3 increments) | 935,680 |
 | Counted scalar operations | Sum | **1,056,768** |
 
-Difference from current arithmetic: **2,641,920 fewer scalar operations per frame** (approximately **71.4% of rotation-specific counted arithmetic**), or **3.5× less work under this narrow count**. **This is not a prediction of 3.5× faster frame rendering.** The evaluator is likely more expensive than the rotation itself.
+Compared with the October arithmetic this saves **2,641,920 scalar operations per frame** (approximately **71.4% of rotation-specific counted arithmetic**), or **3.5× less work under this narrow count**. **This is not a prediction of 3.5× faster frame rendering.** The evaluator is likely more expensive than the rotation itself.
 
 Incrementing repeatedly changes floating-point operation ordering and accumulates rounding differences. Compare reference field values, density, phase signs near nodes, and rendered images. If drift matters, instead form each sample from an affine base and index; that may cost more multiplications but avoids recurrent error.
 
@@ -76,7 +81,7 @@ The demonstrated real-basis orbitals admit simple forms, up to their checked nor
 - 3d_xy: x × y × exp(−r/3)
 - 4f_xyz: x × y × z × exp(−r/4)
 
-Here r ≝ √(x² + y² + z²). Pauli currently transforms Cartesian coordinates into spherical ones and invokes its generated F64 state evaluator, including hypot, acos, atan2, and basis projection. For the four fixed demonstrations, a checked direct Cartesian specialization could avoid much of that machinery at every sample.
+Here r ≝ √(x² + y² + z²). The October renderer transforms Cartesian coordinates into spherical ones and invokes its generated F64 state evaluator, including hypot, acos, atan2, and basis projection. For the four fixed demonstrations, a checked direct Cartesian specialization could avoid much of that machinery at every sample.
 
 This potentially saves more than rotation restructuring, but normalization, phase convention, node handling, and correctness against the generated F64 oracle must be preserved. The displayed proportional forms do **not** supply the normalization constants. Try candidate A alone, C alone, then A+C.
 
@@ -89,7 +94,7 @@ Source: [Wegert shader](https://github.com/isomorphismes/wegert/blob/main/code/w
 ## Proposed selection trace (not implemented)
 
 - **Decision:** pauli.rotation.lowering
-- **Present implementation:** per-sample yaw/pitch coordinate rotation.
+- **October implementation** used per-sample yaw/pitch coordinate rotation.
 - **First candidate:** rotate ray origin/direction; increment along ray.
 - **Second candidate:** checked direct Cartesian evaluator for fixed demonstrations.
 - **Deferred candidate:** dense Wigner harmonic coefficient rotation, pending reused basis/superposition workload.
