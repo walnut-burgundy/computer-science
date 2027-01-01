@@ -72,6 +72,11 @@ for display ownership and input. Test one display owner across switches,
 discover the touchscreen by its capabilities and check for a second panel
 reset, a blank interval or a lost keystroke.
 
+The [follow-up display experiment](miro-a1-display-costs.md) compares that
+direct renderer with a single display owner. It measures how many pixel
+pages remain after switching and how much work returns when those pages
+are released.
+
 ## Hardware that changes the decision
 
 [Hardware specifications and sources by field (TSV)](../miro-profiles/a1-pixel-hardware.tsv)
