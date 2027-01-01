@@ -22,11 +22,13 @@ The [September 26 A1 memory record](miro-a1.md) concerns a backup handset. A sec
 
 The [October 5 C67 record and October 6 follow-up](miro-c67-hardware-2026-10-05.tsv) include two live zygotes and a measured 4,096-byte runtime page. Frequency ranges describe policy limits. The [memory notes](miro-c67.md) distinguish the observed block path from the inferred storage type. Storage latency, current free space and swap backing remain unknown.
 
+[Booting the MIRO A1 and the original Google Pixel](../notes/miro-a1-pixel-boot.md) uses these measurements to decide which startup work each first program needs. The [A1, Pixel and Pixel XL specifications](a1-pixel-hardware.tsv) give the source and evidence for each hardware field.
+
 ## Reproduce the comparison
 
 The [manifest](sources.tsv) gives the Git blob ID and immutable source link for each of six unmodified files. In this directory, `node compare.mjs` checks the copies against the manifest, parses the historical records and prints [comparison.tsv](comparison.tsv). The program reads no phone state. It converts Linux memory counters from kB to MiB by dividing by 1,024. It keeps the two page observations independent and does not add swap to RAM.
 
-A report of more than a minute to start with repeated launcher dialogs on C67 has no defined time origin or endpoint. No event log identifies the unresponsive process yet. The [startup study](https://github.com/isomorphisms/just-start-already/issues/1) needs the following measurements on each handset.
+These September and October snapshots predate the January C67 reboot. That reboot still leaves the interval from cold power-on to the first successful Home gesture unknown. The [startup study](https://github.com/isomorphisms/just-start-already/issues/1) needs the following measurements on each handset.
 
 - Time the lock screen, unlock, Home draw and first successful Home gesture from one power-button press. Record the interval spent unlocking separately and keep failed attempts.
 - Use boot events to measure package scanning. Record the Home process and matching ANR reasons on the same boot. A later memory snapshot cannot reconstruct startup pressure.

@@ -1,0 +1,42 @@
+device	field	value	evidence	source
+MIRO A1	ram	2 GB	model manual (FCC ID 2AQRMI-A1)	https://fccid.io/m/8995f5ec44fedc20acc0cab394c5fdfdecc76976c18e3ebff5b382ac26b863e1.pdf#page=8
+MIRO A1	storage	32 GB	model manual (FCC ID 2AQRMI-A1)	https://fccid.io/m/8995f5ec44fedc20acc0cab394c5fdfdecc76976c18e3ebff5b382ac26b863e1.pdf#page=8
+MIRO A1	battery	3000 mAh Li-ion	model manual (FCC ID 2AQRMI-A1)	https://fccid.io/m/8995f5ec44fedc20acc0cab394c5fdfdecc76976c18e3ebff5b382ac26b863e1.pdf#page=8
+MIRO A1	platform	sp9863a	stock board record	https://github.com/fuego-ironworks/cheap-phone-os/blob/e30650299a01bc1fe0c79e311e83fb9538c1c64d/hardware/miro-a1/STATUS.md
+MIRO A1	hardware	s9863a1h10_go_32b	stock board record	https://github.com/fuego-ironworks/cheap-phone-os/blob/e30650299a01bc1fe0c79e311e83fb9538c1c64d/hardware/miro-a1/STATUS.md
+MIRO A1	storage_interface	eMMC	stock board record	https://github.com/fuego-ironworks/cheap-phone-os/blob/e30650299a01bc1fe0c79e311e83fb9538c1c64d/hardware/miro-a1/STATUS.md
+MIRO A1	touch	FocalTech FT5x46, I2C bus 3, address 0x38	stock board record	https://github.com/fuego-ironworks/cheap-phone-os/blob/e30650299a01bc1fe0c79e311e83fb9538c1c64d/hardware/miro-a1/STATUS.md
+MIRO A1	touch_coordinates	720 x 1280 (input configuration)	stock board record	https://github.com/fuego-ironworks/cheap-phone-os/blob/e30650299a01bc1fe0c79e311e83fb9538c1c64d/hardware/miro-a1/STATUS.md
+MIRO A1	accelerometer	Silan acc_sc7a20 observed under Android	stock board record	https://github.com/fuego-ironworks/cheap-phone-os/blob/e30650299a01bc1fe0c79e311e83fb9538c1c64d/hardware/miro-a1/STATUS.md
+MIRO A1	cpu	UNISOC SC9863A family, Cortex-A55	platform reference, unit CPU identification and clocks unverified	https://github.com/isomorphisms/android-NDK/blob/5136af7e4e747cd795b384bf612f5831e61a952c/hardware/cpu/miro-a1-armv7-abi.md
+MIRO A1	cpu_family_spec	8 Cortex-A55 cores, up to 1.6 GHz	SC9863A platform specification, handset limits unmeasured	https://www.unisoc.com/en/product/SmartPhoneUS/9863A
+MIRO A1	os	Android 14, API 34	stock runtime session	https://github.com/fuego-ironworks/zram/blob/b5cfe463403149a06ea9b247eabf1b6e34e17c8d/devices/miro-a1/observed-device-facts.tsv
+MIRO A1	kernel	5.15.149, armv7l	stock runtime session	https://github.com/fuego-ironworks/zram/blob/b5cfe463403149a06ea9b247eabf1b6e34e17c8d/devices/miro-a1/observed-device-facts.tsv
+MIRO A1	app_abi	armeabi-v7a, armeabi (32-bit only)	stock runtime session	https://github.com/fuego-ironworks/zram/blob/b5cfe463403149a06ea9b247eabf1b6e34e17c8d/devices/miro-a1/observed-device-facts.tsv
+MIRO A1	page_size_bytes	4096	stock runtime session	https://github.com/fuego-ironworks/zram/blob/b5cfe463403149a06ea9b247eabf1b6e34e17c8d/devices/miro-a1/observed-device-facts.tsv
+MIRO A1	gpu	PowerVR Rogue GE8322, OpenGL ES 3.2	separate physical graphics session	https://github.com/isomorphisms/android-NDK/blob/5136af7e4e747cd795b384bf612f5831e61a952c/hardware/gpu/miro-a1-powervr-ge8322.md
+MIRO A1	mem_total_KiB	1937676	backup A1, 2026-09-26	https://github.com/isomorphisms/android-NDK/blob/74343eeaeecb0875314359f5a618d443115c0050/hardware/memory-and-storage/miro-a1.md
+MIRO A1	swap_total_KiB	1453252	backup A1, 2026-09-26	https://github.com/isomorphisms/android-NDK/blob/74343eeaeecb0875314359f5a618d443115c0050/hardware/memory-and-storage/miro-a1.md
+MIRO A1	data_filesystem	approximately 25 GB	backup A1, 2026-09-26	https://github.com/isomorphisms/android-NDK/blob/74343eeaeecb0875314359f5a618d443115c0050/hardware/memory-and-storage/miro-a1.md
+MIRO A1	display	6-inch IPS, 576 x 1152	retail listing, unverified on the handset	https://www.walmart.com/ip/16743120147?classType=REGULAR
+MIRO A1	physical_panel	unknown panel, backlight and native mode	board evidence gap	https://github.com/fuego-ironworks/cheap-phone-os/blob/e30650299a01bc1fe0c79e311e83fb9538c1c64d/hardware/miro-a1/display-startup.md
+MIRO A1	test_display	720 x 1280, two XRGB8888 buffers	virtual ARM test fixture	https://github.com/fuego-ironworks/cheap-phone-os/blob/e30650299a01bc1fe0c79e311e83fb9538c1c64d/instruments/accelerometer/README.md
+Google Pixel (2016)	os_at_launch	Android 7.1	Google model specifications	https://support.google.com/pixelphone/answer/16043605?hl=en
+Google Pixel (2016)	cpu	Qualcomm Snapdragon 821, 64-bit quad-core, 2.15 and 1.6 GHz	Google model specifications	https://support.google.com/pixelphone/answer/16043605?hl=en
+Google Pixel (2016)	gpu	Adreno 530	Google model specifications	https://support.google.com/pixelphone/answer/16043605?hl=en
+Google Pixel (2016)	ram	4 GB LPDDR4	Google model specifications	https://support.google.com/pixelphone/answer/16043605?hl=en
+Google Pixel (2016)	storage	32 GB or 128 GB	Google model specifications	https://support.google.com/pixelphone/answer/16043605?hl=en
+Google Pixel (2016)	display	5.0-inch AMOLED, 1080 x 1920 (FHD), 441 ppi	Google model specifications	https://support.google.com/pixelphone/answer/16043605?hl=en
+Google Pixel (2016)	battery	2770 mAh	Google model specifications	https://support.google.com/pixelphone/answer/16043605?hl=en
+Google Pixel (2016)	os_in_study	Android 8.0	Google boot study, storage capacity tested unspecified	https://source.android.com/docs/core/perf/boot-times
+Google Pixel (2016)	codename	sailfish	AOSP device list	https://source.android.com/docs/setup/reference/build-numbers
+Google Pixel XL (2016)	os_at_launch	Android 7.1	Google model specifications	https://support.google.com/pixelphone/answer/16043605?hl=en
+Google Pixel XL (2016)	cpu	Qualcomm Snapdragon 821, 64-bit quad-core, 2.15 and 1.6 GHz	Google model specifications	https://support.google.com/pixelphone/answer/16043605?hl=en
+Google Pixel XL (2016)	gpu	Adreno 530	Google model specifications	https://support.google.com/pixelphone/answer/16043605?hl=en
+Google Pixel XL (2016)	ram	4 GB LPDDR4	Google model specifications	https://support.google.com/pixelphone/answer/16043605?hl=en
+Google Pixel XL (2016)	storage	32 GB or 128 GB	Google model specifications	https://support.google.com/pixelphone/answer/16043605?hl=en
+Google Pixel XL (2016)	display	5.5-inch AMOLED, 1440 x 2560, 534 ppi	Google model specifications	https://support.google.com/pixelphone/answer/16043605?hl=en
+Google Pixel XL (2016)	battery	3450 mAh	Google model specifications	https://support.google.com/pixelphone/answer/16043605?hl=en
+Google Pixel XL (2016)	os_in_study	Android 8.0	Google boot study, storage capacity tested unspecified	https://source.android.com/docs/core/perf/boot-times
+Google Pixel XL (2016)	storage_interface	UFS controller, sda read-ahead tuning	marlin device configuration, exact study build unspecified	https://android.googlesource.com/device/google/marlin/+/d18cc74bb05581d9eef0323017f102622d7a3a46/init.common.rc
+Google Pixel XL (2016)	codename	marlin	AOSP device list	https://source.android.com/docs/setup/reference/build-numbers
