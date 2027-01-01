@@ -1,0 +1,7 @@
+file	git_blob_sha1	source_url
+miro-a1-facts.tsv	a6ff5344512d3922fff4c0494308ef4964efd8fc	https://github.com/fuego-ironworks/zram/blob/b5cfe463403149a06ea9b247eabf1b6e34e17c8d/devices/miro-a1/observed-device-facts.tsv
+miro-a1.md	13e1fbb9be0e5bb005a898dec0c856857cd73348	https://github.com/isomorphisms/android-NDK/blob/74343eeaeecb0875314359f5a618d443115c0050/hardware/memory-and-storage/miro-a1.md
+miro-c67.md	64861803bda8f6496cb00c09854eda76898199ff	https://github.com/isomorphisms/android-NDK/blob/74343eeaeecb0875314359f5a618d443115c0050/hardware/memory-and-storage/miro-c67.md
+miro-a1-armv7-abi.md	c6d6498c3c5cf27a5a8b04f2c83995ec8e12a39c	https://github.com/isomorphisms/android-NDK/blob/5136af7e4e747cd795b384bf612f5831e61a952c/hardware/cpu/miro-a1-armv7-abi.md
+miro-a1-powervr-ge8322.md	0226a7a6a76ebf52f9b58b3448fb948b961ac780	https://github.com/isomorphisms/android-NDK/blob/5136af7e4e747cd795b384bf612f5831e61a952c/hardware/gpu/miro-a1-powervr-ge8322.md
+miro-c67-hardware-2026-10-05.tsv	1e57bebc020e71430bb14091242b376d2760ecf2	https://github.com/isomorphisms/catfood/blob/d10c33e8e7c7c4ca63ef408d3a54edcc5e34d158/docs/observations/miro-c67-hardware-2026-10-05.tsv

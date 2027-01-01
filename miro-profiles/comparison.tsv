@@ -1,0 +1,7 @@
+metric	unit	A1	C67	C67_minus_A1	C67_over_A1	source_scope
+MemTotal	kernel_kB	1937676	3865468	1927792	1.9949	backup_A1_vs_Oct05_C67
+SwapTotal	kernel_kB	1453252	2126000	672748	1.4629	backup_A1_vs_Oct05_C67
+MemTotal_MiB	MiB	1892.2617	3774.8711	1882.6094	1.9949	derived
+SwapTotal_MiB	MiB	1419.1914	2076.1719	656.9805	1.4629	derived
+SwapTotal_per_MemTotal	fraction	0.7500	0.5500	-0.2000	0.7333	derived_capacity_ratio
+page_size	bytes	4096	4096	0	1.0000	separate_runtime_sessions

@@ -4,6 +4,7 @@ ComputerScience is an experimental architectural-planning project between semant
 
 This repository currently contains these related kinds of material:
 
+- [MIRO A1 and C67 hardware measurements](miro-profiles/) compare Android runtimes, memory and swap from physical records and identify the missing startup timings.
 - top-level subject and hardware references, presently including Android input, GPU, analytic-combinatorics, and electronics; CPU/ISA catalogs follow the same top-level reference convention when added;
 - the nested [`architecture-search/`](architecture-search/) area for the experimental planner, its evidence model, and end-to-end examples;
 - a deliberately small executable [`gpu-renderer-contract/`](gpu-renderer-contract/) lab which turns renderer/backend failure modes into dependency-free contract tests.
