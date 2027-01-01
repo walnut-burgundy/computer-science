@@ -205,6 +205,24 @@ visible reading. The direct backend also supplies its own blank fill.
 matched on the host and virtual ARM board. This fixture runs with a
 synthetic clock and supplies no boot timing.
 
+## When a second copy remains
+
+The [separate before-to-after Linux handoff](https://github.com/fuego-ironworks/cheap-phone-os/tree/ad6032a8414489f40acaba7a290c58eaa8b44e22/kernel/experiments/handoff)
+uses a fixed RAM framebuffer. Its memory map and copies differ from the
+virtio-gpu results above. Before Linux, the wrapper copies a finished image
+from one of two direct buffers to the fixed scanout. The early buffers are
+disposable at Linux entry. Do not charge them for the lifetime of Linux.
+
+Under Linux, the [simplefb adapter](https://github.com/fuego-ironworks/cheap-phone-os/blob/ad6032a8414489f40acaba7a290c58eaa8b44e22/kernel/experiments/handoff/screen_fb.c)
+requires a 2,880-byte pitch, maps 3,686,400 bytes of scanout outside allocatable
+Linux RAM and reserves a 3,686,400-byte staging array inside it. The renderer
+file is additional. PID 1 copies into staging, checks freshness and then
+copies the entire staged image into the active scanout. A full submission
+therefore copies **7,372,800 payload bytes**. A qualifying warm pose would
+still copy **4,671,360**. These are code-path calculations. The handoff test
+does not time sustained motion. Removing staging would expose late or
+rejected frames to an active scanout. Even a valid update can tear.
+
 ## What to keep and what to measure next
 
 Keep two scanout buffers and private renderer mappings. A single scanout
